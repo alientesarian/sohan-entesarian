@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سوهان انتصاریان | پخت روز در حضور مشتری — جمکران قم</title>
+  <meta name="description" content="سوهان‌پزی خانوادگی انتصاریان در جمکران قم — صددرصد پخت روز در کارگاه خودمان؛ سوهان کره حیوانی پرپسته، سوهان نباتی با خلال بادام، گزی و ارسال به سراسر ایران." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- هدر -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-mark">
+        <div class="brand-emblem" aria-hidden="true">س</div>
+        <div class="brand-text">
+          <strong id="brand-name">سوهان انتصاریان</strong>
+          <span id="brand-tagline">پخت روز در حضور مشتری — جمکران قم</span>
+        </div>
+      </a>
+
+      <nav aria-label="منوی اصلی">
+        <ul class="nav-links" id="nav-links"></ul>
+      </nav>
+
+      <a id="header-cta" class="header-cta" href="tel:09127463006">تماس: ۰۹۱۲۷۴۶۳۰۰۶</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="باز کردن منو">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- بخش قهرمان -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span id="hero-badge" class="hero-badge"></span>
+          <h1 id="hero-title"></h1>
+          <p id="hero-subtitle" class="hero-subtitle"></p>
+          <div class="hero-actions">
+            <a id="hero-primary-cta" href="#products" class="btn btn-gold"></a>
+            <a id="hero-secondary-cta" href="#contact" class="btn btn-outline-light"></a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img id="hero-image" src="assets/images/hero-sohan.jpg" alt="سوهان انتصاریان" />
+          </div>
+          <div class="hero-float-note">پخت هر روز در کارگاه جمکران • بدون واسطه</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- نوار اعتماد -->
+    <section class="trust-strip" aria-label="ویژگی‌های سوهان انتصاریان">
+      <div class="container">
+        <div class="trust-grid" id="trust-grid"></div>
+      </div>
+    </section>
+
+    <!-- کاتالوگ محصولات -->
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>کاتالوگ محصولات سوهان انتصاریان</h2>
+          <p>تمام قیمت‌ها دقیقاً برابر با قیمت حضوری مغازه است. برای دیدن جزئیات بافت سوهان روی هر عکس کلیک کنید.</p>
+        </div>
+
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="دسته‌بندی محصولات"></div>
+        <div class="products-grid" id="products-grid"></div>
+
+        <div class="custom-banner reveal">
+          <div>
+            <h3 id="custom-title"></h3>
+            <p id="custom-desc"></p>
+          </div>
+          <button id="custom-order-btn" class="btn btn-gold" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- مراحل پخت در کارگاه -->
+    <section id="process" class="section process-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="process-title"></h2>
+          <p id="process-subtitle"></p>
+        </div>
+
+        <div class="process-layout no-photo" id="process-layout">
+          <div class="process-photo reveal" id="process-photo-box" style="display: none;">
+            <img id="process-image" src="" alt="کارگاه پخت سوهان انتصاریان" />
+            <div class="process-photo-cap" id="process-photo-cap"></div>
+          </div>
+          <div class="steps-list" id="steps-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- مواد اولیه -->
+    <section id="ingredients" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="ingredients-title"></h2>
+          <p id="ingredients-subtitle"></p>
+        </div>
+        <div class="ingredients-grid" id="ingredients-grid"></div>
+      </div>
+    </section>
+
+    <!-- ارسال به شهرستان -->
+    <section id="shipping" class="section shipping-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="shipping-title"></h2>
+          <p id="shipping-subtitle"></p>
+        </div>
+        <div class="shipping-grid" id="shipping-grid"></div>
+      </div>
+    </section>
+
+    <!-- تماس و آدرس -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>سفارش، تماس و نشانی مغازه</h2>
+          <p>هم به‌صورت حضوری در جمکران میزبان شما هستیم و هم سفارش‌های غیرحضوری را از طریق تماس و ایتا ثبت می‌کنیم.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <h3>نشانی کارگاه و فروشگاه</h3>
+            <div class="info-row">
+              <span class="info-label">آدرس دقیق:</span>
+              <span class="info-value" id="contact-address"></span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">شماره تماس و ایتا:</span>
+              <span class="info-value" id="contact-phone"></span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">ساعات کاری مغازه:</span>
+              <ul class="hours-list" id="hours-list"></ul>
+            </div>
+          </div>
+
+          <div class="contact-card reveal">
+            <h3>راه‌های سریع ارتباط و سفارش</h3>
+            <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 12px;">
+              برای ثبت سفارش، استعلام موجودی پخت روز یا هماهنگی ارسال با اتوبوس به شهر خودتان، یکی از گزینه‌های زیر را انتخاب کنید:
+            </p>
+            <div class="contact-actions">
+              <a id="contact-call-btn" class="action-link action-call" href="tel:09127463006">
+                <span>📞 تماس مستقیم تلفنی</span>
+                <span>۰۹۱۲۷۴۶۳۰۰۶</span>
+              </a>
+              <button id="contact-eitaa-btn" class="action-link action-eitaa" type="button">
+                <span>💬 پیام سفارش در ایتا (کپی شماره)</span>
+                <span>۰۹۱۲۷۴۶۳۰۰۶</span>
+              </button>
+              <a id="contact-map-btn" class="action-link action-map" href="#" target="_blank" rel="noopener">
+                <span>📍 مسیریابی روی نقشه (جمکران، درب ۶)</span>
+                <span>باز کردن نقشه ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footer-note"></p>
+    </div>
+  </footer>
+
+  <!-- مودال بزرگ‌نمایی عکس -->
+  <div id="lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="بزرگ‌نمایی تصویر محصول">
+    <div class="lightbox-content">
+      <button id="lightbox-close" class="modal-close" type="button" aria-label="بستن">×</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-cap" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- مودال ثبت سفارش -->
+  <div id="order-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="modal-box">
+      <button id="order-modal-close" class="modal-close" type="button" aria-label="بستن">×</button>
+      <h3 id="order-modal-title" class="modal-title"></h3>
+      <p id="order-modal-sub" class="modal-sub"></p>
+
+      <div id="qty-row" class="qty-row">
+        <div>
+          <span style="display:block; font-size:0.82rem; color:var(--text-muted);">مبلغ کل:</span>
+          <strong id="order-total" style="color:var(--navy); font-size:1.08rem;"></strong>
+        </div>
+        <div class="qty-controls">
+          <button id="qty-minus" class="qty-btn" type="button" aria-label="کم کردن">−</button>
+          <span id="qty-val" class="qty-val">۱</span>
+          <button id="qty-plus" class="qty-btn" type="button" aria-label="زیاد کردن">+</button>
+        </div>
+      </div>
+
+      <label for="order-msg" style="display:block; font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">
+        متن آماده سفارش (قابل ویرایش):
+      </label>
+      <textarea id="order-msg" class="order-textarea"></textarea>
+
+      <div class="modal-actions">
+        <button id="copy-order-btn" class="btn btn-gold" type="button">کپی متن سفارش برای ارسال در ایتا</button>
+        <a id="modal-telegram-btn" class="btn btn-order" href="#" target="_blank" rel="noopener" style="display:none;">ارسال مستقیم در تلگرام</a>
+        <a id="modal-call-btn" class="btn btn-order" href="tel:09127463006">تماس تلفنی (۰۹۱۲۷۴۶۳۰۰۶)</a>
+      </div>
+      <p id="copy-feedback" class="copy-feedback"></p>
+    </div>
+  </div>
+
+  <script src="data/content.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
