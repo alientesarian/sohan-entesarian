@@ -5,17 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>سوهان انتصاریان | پخت روز در حضور مشتری — جمکران قم</title>
   <meta name="description" content="سوهان‌پزی خانوادگی انتصاریان در جمکران قم — صددرصد پخت روز در کارگاه خودمان؛ سوهان کره حیوانی پرپسته، سوهان نباتی با خلال بادام، گزی و ارسال به سراسر ایران." />
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <!-- هدر -->
+  <!-- هدر با آرم اصلی مغازه -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="brand-mark">
-        <div class="brand-emblem" aria-hidden="true">س</div>
+      <a href="#" class="brand-mark" aria-label="سوهان انتصاریان">
+        <div class="brand-logo-wrap">
+          <img id="brand-logo" src="assets/images/logo.png" alt="آرم سوهان انتصاریان قم" />
+        </div>
         <div class="brand-text">
           <strong id="brand-name">سوهان انتصاریان</strong>
           <span id="brand-tagline">پخت روز در حضور مشتری — جمکران قم</span>
@@ -36,6 +39,9 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
+          <div class="hero-logo-banner">
+            <img src="assets/images/logo.png" alt="سوهان انتصاریان قم" />
+          </div>
           <span id="hero-badge" class="hero-badge"></span>
           <h1 id="hero-title"></h1>
           <p id="hero-subtitle" class="hero-subtitle"></p>
@@ -65,8 +71,9 @@
     <section id="products" class="section">
       <div class="container">
         <div class="section-header">
+          <span class="section-ornament" aria-hidden="true">❖ ✦ ❖</span>
           <h2>کاتالوگ محصولات سوهان انتصاریان</h2>
-          <p>تمام قیمت‌ها دقیقاً برابر با قیمت حضوری مغازه است. برای دیدن جزئیات بافت سوهان روی هر عکس کلیک کنید.</p>
+          <p>تمام قیمت‌ها مطابق با قیمت فروش حضوری مغازه است. برای دیدن جزئیات بافت سوهان روی هر عکس کلیک کنید.</p>
         </div>
 
         <div class="filter-bar" id="filter-bar" role="tablist" aria-label="دسته‌بندی محصولات"></div>
@@ -82,21 +89,28 @@
       </div>
     </section>
 
-    <!-- مراحل پخت در کارگاه -->
+    <!-- از دل کارگاه و مراحل پخت -->
     <section id="process" class="section process-section">
       <div class="container">
         <div class="section-header">
+          <span class="section-ornament" aria-hidden="true">❖ ✦ ❖</span>
           <h2 id="process-title"></h2>
           <p id="process-subtitle"></p>
         </div>
 
-        <div class="process-layout no-photo" id="process-layout">
-          <div class="process-photo reveal" id="process-photo-box" style="display: none;">
-            <img id="process-image" src="" alt="کارگاه پخت سوهان انتصاریان" />
+        <div class="process-layout" id="process-layout">
+          <div class="process-photo reveal" id="process-photo-box">
+            <video id="process-video" class="process-video" controls playsinline preload="metadata" poster="assets/images/workshop-bench.jpg" style="display: none;">
+              <source id="process-video-src" src="" type="video/mp4" />
+              مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+            </video>
+            <img id="process-image" src="assets/images/workshop-bench.jpg" alt="کارگاه پخت سوهان انتصاریان" />
             <div class="process-photo-cap" id="process-photo-cap"></div>
           </div>
           <div class="steps-list" id="steps-list"></div>
         </div>
+
+        <div class="workshop-gallery" id="workshop-gallery"></div>
       </div>
     </section>
 
@@ -104,6 +118,7 @@
     <section id="ingredients" class="section">
       <div class="container">
         <div class="section-header">
+          <span class="section-ornament" aria-hidden="true">❖ ✦ ❖</span>
           <h2 id="ingredients-title"></h2>
           <p id="ingredients-subtitle"></p>
         </div>
@@ -115,6 +130,7 @@
     <section id="shipping" class="section shipping-section">
       <div class="container">
         <div class="section-header">
+          <span class="section-ornament" aria-hidden="true">❖ ✦ ❖</span>
           <h2 id="shipping-title"></h2>
           <p id="shipping-subtitle"></p>
         </div>
@@ -126,6 +142,7 @@
     <section id="contact" class="section">
       <div class="container">
         <div class="section-header">
+          <span class="section-ornament" aria-hidden="true">❖ ✦ ❖</span>
           <h2>سفارش، تماس و نشانی مغازه</h2>
           <p>هم به‌صورت حضوری در جمکران میزبان شما هستیم و هم سفارش‌های غیرحضوری را از طریق تماس و ایتا ثبت می‌کنیم.</p>
         </div>
@@ -138,8 +155,12 @@
               <span class="info-value" id="contact-address"></span>
             </div>
             <div class="info-row">
-              <span class="info-label">شماره تماس و ایتا:</span>
+              <span class="info-label">شماره تماس مستقیم:</span>
               <span class="info-value" id="contact-phone"></span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">آیدی ایتا جهت سفارش:</span>
+              <span class="info-value" id="contact-eitaa-id" dir="ltr" style="display:inline-block;"></span>
             </div>
             <div class="info-row">
               <span class="info-label">ساعات کاری مغازه:</span>
@@ -153,14 +174,18 @@
               برای ثبت سفارش، استعلام موجودی پخت روز یا هماهنگی ارسال با اتوبوس به شهر خودتان، یکی از گزینه‌های زیر را انتخاب کنید:
             </p>
             <div class="contact-actions">
+              <a id="contact-eitaa-btn" class="action-link action-eitaa" href="https://eitaa.com/hosseinentesarian" target="_blank" rel="noopener">
+                <span>💬 پیام مستقیم در ایتا</span>
+                <span dir="ltr">@hosseinentesarian</span>
+              </a>
+              <a id="contact-telegram-btn" class="action-link action-telegram" href="#" target="_blank" rel="noopener" style="display:none;">
+                <span>✈️ پیام مستقیم در تلگرام</span>
+                <span id="contact-telegram-id" dir="ltr"></span>
+              </a>
               <a id="contact-call-btn" class="action-link action-call" href="tel:09127463006">
                 <span>📞 تماس مستقیم تلفنی</span>
                 <span>۰۹۱۲۷۴۶۳۰۰۶</span>
               </a>
-              <button id="contact-eitaa-btn" class="action-link action-eitaa" type="button">
-                <span>💬 پیام سفارش در ایتا (کپی شماره)</span>
-                <span>۰۹۱۲۷۴۶۳۰۰۶</span>
-              </button>
               <a id="contact-map-btn" class="action-link action-map" href="#" target="_blank" rel="noopener">
                 <span>📍 مسیریابی روی نقشه (جمکران، درب ۶)</span>
                 <span>باز کردن نقشه ↗</span>
@@ -173,7 +198,10 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container footer-inner">
+      <div class="footer-logo-pill">
+        <img src="assets/images/logo.png" alt="آرم سوهان انتصاریان" />
+      </div>
       <p id="footer-note"></p>
     </div>
   </footer>
@@ -212,7 +240,8 @@
       <textarea id="order-msg" class="order-textarea"></textarea>
 
       <div class="modal-actions">
-        <button id="copy-order-btn" class="btn btn-gold" type="button">کپی متن سفارش برای ارسال در ایتا</button>
+        <button id="copy-order-btn" class="btn btn-gold" type="button">۱. کپی متن سفارش</button>
+        <a id="modal-eitaa-btn" class="btn btn-eitaa-direct" href="https://eitaa.com/hosseinentesarian" target="_blank" rel="noopener">۲. باز کردن ایتا (@hosseinentesarian)</a>
         <a id="modal-telegram-btn" class="btn btn-order" href="#" target="_blank" rel="noopener" style="display:none;">ارسال مستقیم در تلگرام</a>
         <a id="modal-call-btn" class="btn btn-order" href="tel:09127463006">تماس تلفنی (۰۹۱۲۷۴۶۳۰۰۶)</a>
       </div>

@@ -19,6 +19,8 @@
   document.title = `${data.brand.name} | ${data.brand.tagline}`;
   document.getElementById("brand-name").textContent = data.brand.name;
   document.getElementById("brand-tagline").textContent = data.brand.tagline;
+  const brandLogo = document.getElementById("brand-logo");
+  if (brandLogo && data.brand.logo) brandLogo.src = data.brand.logo;
 
   const navList = document.getElementById("nav-links");
   navList.innerHTML = data.nav
@@ -185,25 +187,36 @@
   customBtn.textContent = data.customOrderBanner.buttonText;
   customBtn.addEventListener("click", () => openOrderModal(null));
 
-  // ۵. مراحل پخت
+  // ۵. از دل کارگاه و مراحل پخت
   document.getElementById("process-title").textContent = data.process.title;
   document.getElementById("process-subtitle").textContent = data.process.subtitle;
   const processLayout = document.getElementById("process-layout");
   const processPhotoBox = document.getElementById("process-photo-box");
+  const processVideo = document.getElementById("process-video");
+  const processVideoSrc = document.getElementById("process-video-src");
   const processImg = document.getElementById("process-image");
   const processCap = document.getElementById("process-photo-cap");
-  if (data.process.image) {
+  if (data.process.video && processVideo && processVideoSrc) {
+    processVideoSrc.src = data.process.video;
+    if (data.process.videoPoster) processVideo.poster = data.process.videoPoster;
+    processVideo.load();
+    processVideo.style.display = "block";
+    processImg.style.display = "none";
+    processCap.textContent = data.process.videoCaption || data.process.imageCaption || "";
+    processPhotoBox.style.display = "block";
+    processLayout.classList.remove("no-photo");
+  } else if (data.process.image) {
+    if (processVideo) processVideo.style.display = "none";
+    processImg.style.display = "block";
     processImg.src = data.process.image;
     processCap.textContent = data.process.imageCaption || "";
-    processImg.onload = () => {
-      processPhotoBox.style.display = "block";
-      processLayout.classList.remove("no-photo");
-    };
-    processImg.onerror = () => {
-      processPhotoBox.style.display = "none";
-      processLayout.classList.add("no-photo");
-    };
+    processPhotoBox.style.display = "block";
+    processLayout.classList.remove("no-photo");
+  } else {
+    processPhotoBox.style.display = "none";
+    processLayout.classList.add("no-photo");
   }
+
   document.getElementById("steps-list").innerHTML = data.process.steps
     .map(
       (s) => `
@@ -217,6 +230,20 @@
     `
     )
     .join("");
+
+  const workshopGalleryEl = document.getElementById("workshop-gallery");
+  if (workshopGalleryEl && Array.isArray(data.process.gallery) && data.process.gallery.length) {
+    workshopGalleryEl.innerHTML = data.process.gallery
+      .map(
+        (g) => `
+        <figure class="workshop-gallery-card reveal" data-zoom-src="${g.src}" data-zoom-title="${g.caption}">
+          <img src="${g.src}" alt="${g.caption}" loading="lazy" />
+          <figcaption class="workshop-gallery-cap">${g.caption}</figcaption>
+        </figure>
+      `
+      )
+      .join("");
+  }
 
   // ۶. مواد اولیه
   document.getElementById("ingredients-title").textContent = data.ingredients.title;
@@ -246,9 +273,17 @@
     )
     .join("");
 
-  // ۸. تماس و آدرس
+  // ۸. تماس و آدرس (لینک مستقیم ایتا + تلگرام در صورت تنظیم)
+  const eitaaUrl = data.brand.eitaaUsername
+    ? `https://eitaa.com/${data.brand.eitaaUsername}`
+    : "#";
+
   document.getElementById("contact-address").textContent = data.brand.address;
   document.getElementById("contact-phone").textContent = data.brand.phoneDisplay;
+  const eitaaIdEl = document.getElementById("contact-eitaa-id");
+  if (eitaaIdEl && data.brand.eitaaUsername) {
+    eitaaIdEl.textContent = `@${data.brand.eitaaUsername}`;
+  }
   document.getElementById("hours-list").innerHTML = data.brand.hours
     .map((h) => `<li><strong>${h.day}</strong><span>${h.time}</span></li>`)
     .join("");
@@ -256,13 +291,18 @@
   const callLink = document.getElementById("contact-call-btn");
   callLink.href = `tel:${data.brand.phoneRaw}`;
 
-  const eitaaBtn = document.getElementById("contact-eitaa-btn");
-  eitaaBtn.addEventListener("click", () => {
-    navigator.clipboard?.writeText(data.brand.phoneRaw);
-    alert(
-      `شماره ایتای «سوهان انتصاریان» (${data.brand.phoneDisplay}) کپی شد.\nکافی است این شماره را در پیام‌رسان ایتا جستجو کنید و پیام سفارش خود را بفرستید.`
-    );
-  });
+  const eitaaLink = document.getElementById("contact-eitaa-btn");
+  if (eitaaLink && data.brand.eitaaUsername) {
+    eitaaLink.href = eitaaUrl;
+  }
+
+  const tgContactBtn = document.getElementById("contact-telegram-btn");
+  const tgContactId = document.getElementById("contact-telegram-id");
+  if (tgContactBtn && data.brand.telegramUsername) {
+    tgContactBtn.href = `https://t.me/${data.brand.telegramUsername}`;
+    if (tgContactId) tgContactId.textContent = `@${data.brand.telegramUsername}`;
+    tgContactBtn.style.display = "flex";
+  }
 
   const mapLink = document.getElementById("contact-map-btn");
   mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -271,18 +311,22 @@
 
   document.getElementById("footer-note").textContent = data.footerNote;
 
-  // ۹. لایت‌باکس بزرگ‌نمایی عکس
+  // ۹. لایت‌باکس بزرگ‌نمایی عکس (برای محصولات و گالری کارگاه)
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCap = document.getElementById("lightbox-cap");
 
+  function openLightbox(src, title) {
+    lightboxImg.src = src;
+    lightboxImg.alt = title || "";
+    lightboxCap.textContent = title || "";
+    lightbox.classList.add("open");
+  }
+
   productsGrid.addEventListener("click", (e) => {
     const media = e.target.closest(".product-media");
     if (media && !media.classList.contains("is-placeholder") && media.dataset.zoomSrc) {
-      lightboxImg.src = media.dataset.zoomSrc;
-      lightboxImg.alt = media.dataset.zoomTitle;
-      lightboxCap.textContent = media.dataset.zoomTitle;
-      lightbox.classList.add("open");
+      openLightbox(media.dataset.zoomSrc, media.dataset.zoomTitle);
       return;
     }
 
@@ -292,6 +336,22 @@
       if (product) openOrderModal(product);
     }
   });
+
+  if (workshopGalleryEl) {
+    workshopGalleryEl.addEventListener("click", (e) => {
+      const card = e.target.closest(".workshop-gallery-card");
+      if (card && card.dataset.zoomSrc) {
+        openLightbox(card.dataset.zoomSrc, card.dataset.zoomTitle);
+      }
+    });
+  }
+
+  if (processPhotoBox && !data.process.video) {
+    processPhotoBox.style.cursor = "pointer";
+    processPhotoBox.addEventListener("click", () => {
+      if (data.process.image) openLightbox(data.process.image, data.process.imageCaption);
+    });
+  }
 
   document.getElementById("lightbox-close").addEventListener("click", () => {
     lightbox.classList.remove("open");
@@ -309,7 +369,13 @@
   const orderTotal = document.getElementById("order-total");
   const orderMsg = document.getElementById("order-msg");
   const copyFeedback = document.getElementById("copy-feedback");
+  const modalEitaaBtn = document.getElementById("modal-eitaa-btn");
   const telegramBtn = document.getElementById("modal-telegram-btn");
+
+  if (modalEitaaBtn && data.brand.eitaaUsername) {
+    modalEitaaBtn.href = eitaaUrl;
+    modalEitaaBtn.textContent = `۲. باز کردن ایتا (@${data.brand.eitaaUsername})`;
+  }
 
   let selectedProduct = null;
   let qty = 1;
@@ -368,12 +434,11 @@
   document.getElementById("copy-order-btn").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(orderMsg.value);
-      copyFeedback.textContent = `متن سفارش کپی شد! حالا کافی است در ایتا به شماره ${data.brand.phoneDisplay} بفرستید.`;
     } catch {
       orderMsg.select();
       document.execCommand("copy");
-      copyFeedback.textContent = `متن سفارش کپی شد! در ایتا به شماره ${data.brand.phoneDisplay} بفرستید.`;
     }
+    copyFeedback.textContent = `متن سفارش کپی شد! حالا روی دکمه نارنجی «باز کردن ایتا (@${data.brand.eitaaUsername})» بزنید و متن را پیست کنید.`;
   });
 
   document.getElementById("modal-call-btn").href = `tel:${data.brand.phoneRaw}`;
